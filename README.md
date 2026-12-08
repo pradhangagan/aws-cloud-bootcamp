@@ -69,3 +69,7 @@ images/                      ← diagram and screenshots
 In a class, your instructor gives you the **sign-in link**, **username** and **password**. They are not in this repository. On your own, use your own account ([Additional info C](docs/extra-c-run-in-your-own-account.md)).
 
 > This lab uses small, short-lived resources for learning. Never reuse lab passwords anywhere else, and always do the [cleanup](docs/04-cleanup.md) at the end.
+
+## About
+
+Created by **Gagan Pradhan**, AWS Community Builder. Questions or want to connect? Find me on [LinkedIn](https://www.linkedin.com/in/gaganpradhan/).
