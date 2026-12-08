@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(50)  NOT NULL,
+  team       VARCHAR(30)  NOT NULL,
+  rating     TINYINT      NOT NULL,
+  message    VARCHAR(280) NOT NULL,
+  created_at TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+);
