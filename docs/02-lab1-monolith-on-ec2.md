@@ -6,7 +6,7 @@ You launch **one** EC2 instance. Its **user data** script installs Apache, PHP, 
 
 ## A. Copy the user data
 
-1. Open [`user-data/day3-userdata.sh`](../user-data/day3-userdata.sh) in this repository and click **Raw** (or the copy button).
+1. Open [`user-data/bootcamp-userdata.sh`](../user-data/bootcamp-userdata.sh) in this repository and click **Raw** (or the copy button).
 2. Copy **all** of it. The first line must be `#!/bin/bash`.
 
 If you downloaded the file, open it in **Notepad** (Windows) or **TextEdit** (Mac), never in Word, then `Ctrl + A`, `Ctrl + C`.
@@ -17,7 +17,7 @@ If you downloaded the file, open it in **Notepad** (Windows) or **TextEdit** (Ma
 2. Search **EC2** → open it → orange **Launch instance** button.
 3. **Name and tags:** `web-N` (N = your student number).
 4. **Application and OS Images:** **Amazon Linux**, AMI **Amazon Linux 2023** (64-bit x86).
-5. **Instance type:** **t2.micro**. Other types are blocked in the lab account.
+5. **Instance type:** **t2.micro**. In the classroom account other types are blocked. In your own account, `t3.micro` is fine too.
 6. **Key pair (login):** **Proceed without a key pair**. You will connect from the browser with EC2 Instance Connect instead.
 7. **Network settings:** keep *Create security group* and tick:
    - ✅ **Allow SSH traffic from** → **Anywhere 0.0.0.0/0** (needed for EC2 Instance Connect in Lab 2; lab only)

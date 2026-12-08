@@ -10,7 +10,7 @@ Check the region is **N. Virginia**, then go in this order:
   - tick the acknowledgement → type `delete me` → **Delete**
 - [ ] **2. EC2 instance:** EC2 → Instances → select `web-N` (and `web-N-2` if you made one) → **Instance state → Terminate (delete) instance** → confirm.
 - [ ] **3. Security groups** (after 1 and 2 are gone): EC2 → Security Groups → delete the groups you created (`launch-wizard-…`, `rds-ec2-…`, `ec2-rds-…`). Never delete `default`. If one refuses because another references it, delete the other first.
-- [ ] **4. S3 bucket from Day 2** (if it is in this account): S3 → select your bucket → **Empty** → then **Delete**.
+- [ ] **4. S3 buckets** (only if you created any for this lab): S3 → select your bucket → **Empty** → then **Delete**.
 
 **Check:** EC2 → Instances shows your instance as *terminated*, and RDS → Databases shows yours as *deleting* or gone.
 

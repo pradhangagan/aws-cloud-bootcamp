@@ -35,6 +35,6 @@ Try each one, then open the answer.
 - [`app/website/index.php`](../app/website/index.php): the page, the form and the message list
 - [`app/website/lib.php`](../app/website/lib.php): database connection (TLS for RDS) and EC2 instance metadata
 - [`app/tools/migrate-to-rds.sh`](../app/tools/migrate-to-rds.sh) and [`migrate.php`](../app/tools/migrate.php): the migration tool
-- [`user-data/day3-userdata.sh`](../user-data/day3-userdata.sh): what runs on first boot
+- [`user-data/bootcamp-userdata.sh`](../user-data/bootcamp-userdata.sh): what runs on first boot
 
 Back to the [README](../README.md)

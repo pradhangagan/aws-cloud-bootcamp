@@ -121,7 +121,7 @@ $monolith   = is_monolith();
   </div>
 </div>
 
-<footer>AWS Cloud Bootcamp &middot; Day 3 &middot; Health check: <code>/health.php</code></footer>
+<footer>AWS Cloud Bootcamp &middot; Health check: <code>/health.php</code></footer>
 </main>
 </body>
 </html>

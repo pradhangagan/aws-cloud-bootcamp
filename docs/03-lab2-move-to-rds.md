@@ -15,8 +15,8 @@ You create a small **RDS for MySQL** database, connect it to your EC2 instance, 
    - **DB instance identifier:** `db-N` (N = your student number)
    - **Master username:** `admin`
    - **Credentials management:** ● **Self managed**
-   - **Master password** and **Confirm master password:** the password your instructor tells you. Remember it.
-7. **Instance configuration:** ● **Burstable classes** → **db.t3.micro**.
+   - **Master password** and **Confirm master password:** in class, the password your instructor tells you; on your own, choose one (8+ characters, no `/`, `"`, `@` or spaces). Remember it.
+7. **Instance configuration:** ● **Burstable classes** → **db.t3.micro** (or **db.t4g.micro** if that is what the Free tier template offers).
 8. **Storage:** leave the defaults.
 9. **Connectivity** (the important part):
    - ● **Connect to an EC2 compute resource**

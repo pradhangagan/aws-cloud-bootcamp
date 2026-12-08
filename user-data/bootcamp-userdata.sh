@@ -1,0 +1,154 @@
+#!/bin/bash
+# =====================================================================
+#  AWS Cloud Bootcamp - "Cloud Bootcamp Wall" (monolith)
+#  Paste this whole file into EC2 > Launch instance > Advanced details > User data
+#  AMI: Amazon Linux 2023 | Type: t2.micro or t3.micro
+#  Security group inbound: HTTP (80) from Anywhere
+#  Installs Apache + PHP (web/app) and MariaDB (database) on ONE instance
+#  Setup log on the instance: /var/log/bootcamp-setup.log
+# =====================================================================
+exec > /var/log/bootcamp-setup.log 2>&1
+set -x
+
+# 1. Install web server (Apache), PHP and database server (MariaDB)
+dnf install -y httpd php php-fpm php-mysqli mariadb105-server \
+  || dnf install -y httpd php php-fpm php-mysqlnd mariadb105-server
+dnf install -y php-mbstring || true
+systemctl enable --now mariadb php-fpm httpd
+
+# 2. Unpack the app (website -> /var/www/html, RDS tools -> /opt/bootcamp)
+mkdir -p /opt/bootcamp
+base64 -d > /tmp/app.tgz <<'APP_EOF'
+H4sIAAAAAAAAA+w7a3fixpL57F/Ro3gjcS/iaewZMDgMZjLssY0DTHJnHR+ukBrQtZAUSYCJ44+7
+v2F/3/6SreqHHoDtZM6d5O7ZYeYY1I+q6qrq6qrq0nq9Ln71mT8l+JzUauwbPtvf7He5Vi3VTmqV
+0jG0l0tHpepXpPa5CcPPMoyMgJCvAs+Lnhv3Uv//0c8a5G+7Fr0v+HP/M+FAAR8fHT0h/zJIvbYl
+/0qlWvuKlD4TPZnP/3P5n56B3A8C+vPSDigZj897g/GYFIhadOwJ6oTaODi4ObQmeQJ/ukHgBbek
+SazJ2PRcl5qRlmscHE69YMH6oEvFGcUieW+4lkOJQVy6Jr4XRkSL5nZI4H80p0SxNq6xsE2F+EYQ
+1YnpWZQESzckMI+sAzuiMNCD+ZYRGRMjpLkDe0o0oIJ88w05HA+7gx+6gxt10P3+Q3c4Gl92R+/7
+5ypQ1wQirvvDkZojDwcEPoeAieKPJokCe6EdjrH7RsVmmHB2BkTDMtjQiBqLPUOxeXtoYES2O8Oh
+mu1GuXgsb+ejS3LwgoahMaPbcEXzFmi2UEY0W4xKfv1VUJZ6jiGyJrlWhiwjj2uHAvfI1HYcYrtk
+4y0DgrDzhEFEdgtQBZWjfyTUCSkjQqzxlJQZTvHYIrWn8Q34mAXsLDKh8D9aU+oCAMRU28URRoFD
+3dd8wTmEXUJccTNSic3VbLOgGXsqr0tPkzOi9xFTOs8jjufOsgSkp4XRIoIZoGF6yw8o6CXV1N4V
+KNqI9K5GfcmmkGgJ//KE8yRPYoJ+aF+ARhLtLE/E/5wUbIxHb03A7I4Bh7HQ1DC0QzXP9TTPJZ2X
+zM7Hkt6FQe+puYyoluqZU8OigaZeeCZM99w6KRTPcPtRq1lOk0Hv7Uhw4uDx4OAwXlyT3NzCnga7
+GLEHNfIiw1FJs0VKeaIaqxn77S4dBx6R1pB34ixr8gMNQsCLrNeB1WLPxlsxYBgYj39e0mCjqcPu
+RbczIs+wNE/MgBqwgrERkXeD/mUiif7gvDsgbz8S2yLn3WGHXPQueyNQocxWAqRAAEmvEdv01pRG
+5nxsOI52+XH4/UVv3B4O+51cA3jCqfXW+6nt9D9cjbS/5EiUJ+0fvtM4xTli5EXXeW846l3BSK6+
+d1m6s9QBEjBp8IPR5a1jusLQM7VcLpfV0l25MPtzGECTepsSEbYYrCWRUjz0Tr29lfJngFf7VwpG
+dtjrX2k5sspQvWIcTcv7cLVF+I26Um8bQr9sFyh3TdqzYCg1K+MFjQxNlc26bYENQyPoehEBeN1O
+BdTn0PhFrjwzzXcMky6oGxWNlWE7xsR27Gij/+K5VIBB5Tv0A3sFitPzs7Md2ByObvuro/Tghed6
+AGXOUNnhWD7j9jprHZy+Ou93Rh+vu2QeLRx4xi/iGO6sqVBXwQbYe/CFOIg5N4KQRk1lGU3114ps
+Ri1vKiubrn0viBQ49twIVtFU1rYVzZsWXdnAC/aQB2ttRzYQGgK1tFlGIJEdObTVcbylRd6CS2Ia
+C5/8CAp8WuRdB6dhtIHvOjosD7ruGqtN/etKtTKt0oauewHQS+tfT6dv3pRK0DCZwQN0TqvwYBqB
+hX1T+L0AwwIPtenx5MSAZ8d2YR6t0mP6+vEvDxPvXg/tX0Dp6xMvAJOjQ8vjxLM2DwsjmNluvdSY
+wuL0KZzyzqYebsAELfSlndcN33eozhvyypDOPEo+9JT8wJt4kZcPDTfUQxrY08bEMO9mgbd0rfrK
+CDSkNtcwPccL6l+Xj8tvytNHbu8edkbiuuOxuCLfsCyktlLy70nlyL8XU8m8vEUxLIvWK5VkhC8H
+wCxSIiUJ1nxjla03qUllBLswbBcm3HMp1t+8BoQNiYEYy8jL0lI+hj9Hr2FmYWKATwWL4QwNDMte
+hvUyzpczEAObISAC16PIW9RZEyNkTe3ZPKofl0oSHgkXoCAPlh3CrtnUJ6D9d5mxR6AJAlzk+bjK
+xwIqf5qryMMjWmtw2uplICOE3WER6LBqb6jkyYlxNEHUgRVmptM30xM63TPdOLGmk3h6mdYm1ePH
+Ag2CLHaLmtTYh702qRnx9NdG2SxXHguzwLbiBeNDA//ooHDQElEdhi8XbliHUx4OFg2Fok/tKL+w
+XZCcVq4Bz/PlaZDLNWaGz0WwxXAmMDTGu7qH2yi3SyvvxH0kO/eLuCIhk8LdQ0q5oF2sk0NiOzTX
+iMDB0SPY1yH6PfWl79PABI+v4dAoAhyhb5gIt1A6ogsJeJUGXNvVnS19aKyBXn0Cp/Bdnf3VQaMe
+C0BN+FvYXD1iij4NODeBdQ3DsWeuDl7+IqxjCBY9fruglm0QLdk6J8cwLffA0eyHDDAfgQ5g+D9d
+DMcoBoRB5pXYQsD2Z3JIce8ExsEBRPfuMD6kul9yAiiiBbi47WzXX0b5kDoQWeVRsOCDGg+cG+VS
+6d9i6t4gP5Hc3R1hHpsTq7y1NGke6rY7B9MaPcbAQeX1OZf7GwQIfhHSvKJBZMO58zhZgr67Dyl9
+YAxI0bTDeH7IbFlqSWkp4XA5pn+bTKmJJ6CJ5jIIAYzvgedCA7BM4Szm9NSh91ynKls7CKx0fC7x
+DbtPARi0umOEkW7Obcd6yM4BOwbuBfDpAREx6VdReQW/2O/sAmr7+LFzFmXIT+8Ek+IaG/+A2Mme
+bnThHcjmLc4A8eBSvGwh2J4Pwod0jxTRlo0oM9MfzpIj71gcees5UMjG0ToER/o6MPzHgnf3kDHc
+20qf0hpxwFkPGVP9woQpODFwIDITx/gkWbFnN23xIQWJnfaYYMieSHRamlYSpYGF1nbkiTNPi9yl
+OjgtCg8P3Rzh79GgBT7x6by83ymDduz2W20iEh5kTSch8LJOKOyxDU+NQHzqB54J0QG1yGTDsyHc
+CWZhcxh5AfRA+J7kQwqnRV/ShFScouPROjhgKR3mo7/CwKtOzhgJlr0iJmh62FSEWwBnrNLqwG9w
+uEU2BzMumJ2ROAicFadITOv0rEnm2uH52/H7/nAEXnPrtMg6WERwylwMOUgkinAQ+WZhGeG8Af4w
+Ne8QzdSeYV4pn8WDp9KS536wPYS4FqzUhqCwfKKhs0yq1dJxDlYtcBVhRS2x2jhfIX32Z5aNQ5RW
+OzBRo81oGYAoLvtX/Yve6H1MLggJiAhAQnkC/iojLCYWBMNSWRBsMAnJGCbNit6Uj5F9LAVBA7C2
+GMjy1QtNIO2rcwJzWFscooJxJg7oxtMLfnqJ4HxtrxDp/CtpLwwIkcjgfBivNCMGIHJhuICfaWH7
+x2F6SSMYibxgWTqunI0szY69oqikCH+NkRQ6VgtcMMGdt/TDJ1bjWuDt43IO0qvBI1/ZXiJqitJK
+t9wprbQUOOT0gJUiNTMJQrkGs5Gckt+ApZ0KNcl/gPSfQ2X88ikornnASnrXz8GOw9pPQXEuhT0H
+7XoOS2avfyIO6oIRfpZPcQbhk9gFSwhJkSVZwiex8JyJTJjcolkqkkwHS4/cfpJK0ACTsDz/8yIF
+mJm5Ja+aTZY+I2fwtZjQYIyeO8Qh2tTxjCiXGZ0n5Rwm5IHkmkrqmKvYplN8ZfYO+sw7ewe9WUVY
+7HmldUGNFWboxf6Fo6QiOpEeaI7mntVU8IRSiGFiOrGpFIoCAgxjbi+BwU0FExtK66NMLp8WWV88
+kjm2xLbEQJEH4b/B4XdAT6J5U6mVFCIuI6x9WFBQAkuvfUmWYKKF9J9GyOYIhPx3CmEVELJc0txz
+4BRtKrQwK8BptLTAzyidPE8NF7rSeu+tydrg9xoTcf6fbRPEnXpGkZgnaJJQ4hTfqecjq8FPdZbQ
+X1NaNaKT7r1JHSAbtizvb22NO1JaRzDuO8+z4iFPwawqrSqM7d8Zm6fAVZRWBYZcUWqFBMK/uxeB
+lpVWGWZce16wPRasPlv+Pi4K7VNal1INs4yTkQpjnRwseBc/pkRaeZ1Soqxwf5yDP2NBCLDxlsSh
+RgAHuWcZmzPYpUWJJ0bMIx8SbXzAFC4nCxu2AdvN1oTgbQ3uRnDljYlDLdyUzBxJF2rN/D8OIwYZ
+u2bJHQXzVLJnuBUbx2RUsue3TsxtyDb4kJF2OP6uO7pReeJfvc3tYPHAeA1h+1vbLl/haTSnRaSH
+GRVhcZ43L3BEAT+kd5AyLykPVfZKh431+xIiBjhK68pLXIwNjQrkLWUkT+0gjF4xNzgBu0UyawOy
+qWHOiZbcAMB2PVxkkKYWAhFQej+meng4KOUjErQAVl4m5hJBZeYnT2gKosBzZ1LGyVw2VXRmxvuG
+m+XINwvbsryoQRIY/IZS+Nw7vckFSowHgGawZI+6IOSLBHLGIkum/s9//6eaFzcIi+SeE4+n7LD/
+gmFos/YM3eEOi44SQuMLUT7UT7ExPS/1EItdSFnIfvts5KFkC3xashWpxex6Tw0HnFYWqtRF3IPh
+FTRiyCICHtwFDBTA5iEXbHMeEBb5zcCffan/Oz5Y/5Gs8PPgeL7+A6t9qtv1H9XayZf6jz/iw+s/
+sFwjo/sBhagRorxKqYR2OhKRnwl2iFtSG9xueWLAXufDXC8qICytDZGrgTGfg8FWAO7D0rFgNotx
+Icb8MLgA6+AHFC/CiDclazyYTQ82P3HhGC7kXihJkbfcHZ4g00dwRteRRMfm197Ff4Sei/eVonaF
+BnvqVuZR5IPVCn3PDekYN7fGj3Zcdh1XBYOoOfcIQhtTlw25YVZH5RkLVRgnvG3lXoF3x/2CyZji
+wa3m+XAZeY5tcBVw+AtXoLrn6jBETjdSwTy7x83cTyJe+cSww8y/BlYoZwMxGOypCa3fXfTfti+G
+N6oI8iDOOIBQ49+H/avx9aA7Gn2Er97VCBjwZ6vol89n/KD9F9vqs+F4wf4fVY9Otux/+fik8sX+
+/xGfp+v/klStKOgbgM3NpDsxQWDgIUC03uX5cFXJFWAQPzhYemM9py4eCpgxdLEmjCcNCwfTpcuy
+CYkRPPSNaC7rXNC02iY5jLw7ioUlU8MJaar0RLQ3RU+mPMaM7gnzWsEdHrP7k/tozL1f7UZFi8/M
+503K/wQDyVMdrEe9/jBSsWTGXlBvGbG2cj47nB8/rEv5m26sQzTVumSHzujTo8jRQwokWGGdVEul
+n4KfXOX2Nl3FJRf47dR26HhGo7G48Qk1Rmq9WCwfvylUakcF8V10WFBVNHy7yGYDqYwJebb0XLqi
+hwdYbFROnOhMLqIi8Xdzaoslv40NdbHK7OpZsdGeVSvPrxpB6wi7yPRF2bd2sVDEIBWE5dlAH4GW
+VQOLkWL9S/sDQotmjgd+C5HZzzz79WHYHfBf1+3hkP+6al92MygTYOPI034bgByjB3YX1us5sUtV
+x7yF7cprGSAVt9YCwo4kV68lyXyIY8E5CTY+Ztq10cUwl0eY67kNrhom4yE0Ipeb4fcX5HXhSCZH
+QszxW3RqLB2IqbULY0LCuRdE5jKqi1sYvAAhJl4FT9GxoggV/Dfc0yus0LGpVSA9Fy+vrCWjM887
+NuAh8isABIQkdNpkssSSYHDu9vCfsQydFOANpvXgy4dYVBRFEp4wlTJabMKfHRsDTiBXlu4Nutf9
+wWjcf/dOKhk4ZE05FkN1LenQWzxBFcrZ/evRuNO/uup2RuNR77Lb/wCSq8kJU8eYYdFdKbFCr2x3
+bASBsZFk3/CyMuZoweYoV04KJfhXxhRuFCxptowPSQhDZ4zJGl5Kuf9v2lxIKgTJnYte92o0Hg4v
+yK+7bePzPvz4oTvovfsoiqXHne5gtGMhvmW0wL534r3wtCDy7BZOEsgpyixM7IUbPkAwX8qYecTo
+roKLunTvXG/tEu4lZ0sRGXPQLvAiOk1dRtPXi8mRmt3j3LdHTLfZbZ11jvfu6wygRJTxpn1RmlmM
+c+2QlZgKgJgHCH1q2obD1qBhlTMWiB4CI1FA33/oj7pgB9QPo3f6a5VVnOLm+tEL7vi+gR2L32Bv
++R3bhEMgYKWpyyoutTkrscft6Opdd+bY4ZzlRcPUDovrpdPkyd4xvbdDPGwWkzEfiAEIiZ/YrDoG
+arPxwpClsmqxUFyyeuWQ0Z2wXabDQsn0ZGZ6FpY0y51lYuHo4qbEC+DP1IxcnqAz8liRU4pW0aId
+mkhvtgEF9We7Wf+yH/T/E0/v8+B4wf8vVXff/6kel7/4/3/EJ87/xDe2YG8xVxsWyCj1uk7/6uIj
+vkJC2dUJ2DR3RvHmYOGtKJkG3gJHIRwn48cQLS7IwNGJx1I4kKYWXxRITG3jQHpL2G74vmhBrwlb
+2r5/DacRaMgr0YNeFPbIizf1S8bid3zAC/pXfP+T7f8v739+/g/Kf2HPAvDtP9sB8FL+p1Y+2rb/
+tcrxF/v/R3xi+98Bz45XfQl1gPBdD6ywEM7x5Uzfpjzhj2YcwznNw9AQQ01WG8eqc8P4osCIIP4D
+Gw+/z218rQmifOquNLV9fY05JnTkZdJJEaNkHlJpkH0foBFieY/dLHBEnQ+DAfjSRGPHRy5VXHhw
+yI+hJoQIvykMx1fXYLHv8f4+IRbWyZPj4OZi9wcsN8l2I0DZjQfTVjdiwbVCoHLF3kHNHlT8ckEp
+F4/IiIbstckk4o85HYf2uUKh8JOr4KUGoNt3q8GiaLGQfExzPiYvx1/Ie4XP0kefspdtteHovDsA
+5ijwtz+oM+A/uR1+H0Rdi0mYQFDjOOzdPIwNMdgoYnSIrwfkGbWikLNJRLGcQ/NAchweFojCazyN
+KM4MbBV7giJ665CnK4rtJUSHBtFY7ad0NMAnwbfDwq2ZyBsRVuDLjVqZuf6cxdjY4TziJQ8KkIJc
+ePZ1t33vs+ESmBAE5AoIr4NZM5Re7PeoQuIqL2lFPhDh+QgZppErnUG3PeqS8/ao/bY97JLeO3LV
+H5Hu33rD0ZD8XQD7Oy6Pz+PlNGNroom+tGQl2N38mtTNYed997Kt5ti7hU9pQMIiFqOLhYOyS+5i
+zIpIJdRO//ojBGXsheQNvuQoNIwzqoqM8vwNezlYlmFI13HLb5RMwtk3h2FgorJXdnUdxvGtnnoz
+8RWOT6ckEg3IJtl4ahqvM5l4NMCQIzoJ72zf51vR3yRk7L4vHKCaYm1fYP7TX2ZN6d7Oy6kJBbbL
+X2VFGX36G8tpiva9vbz9AnNSTcM4gJU0QZrfkrTdd5xZ+B/Iehf+m9et8N+yTIQ/xaUg/DFTwtLY
+g23P29CPe5Sgg4eZxbTb9JZuxJeBRSxKzK+U2A8ygk9UeZhWE6IJ2xfAIUj/t52r7UkcCMLf+yvG
+SgJcru2doB9K8EKUi0ZAwsElRomptAZy0vaoqET47zez221LwZhL7ky8m+eDLtudfem+zDzbnZ2G
+94uyzGKllokqinRpCSWRjJqUuvTOTXgXROJUFr7VVJ+ZcoyrWUEllhK1mSbTP8KWWClMS4dYD8J5
+dr99WyaiobqwDK58VLud4BFXe6p3hr9Bl77eB7jUy5mrqm9vVFst/yYuihnOh78fnNm19yT2cFOl
+JTbXqDNqOUFFCjcFpY57UVBxx03BrtjYfFFQUcucoFxwc3Lv9EM52f/RaOxNHTP6efd3ynht/6da
+2dvY/6ny/s+bIDY80Oxo5a2OVHfgnJi4yWKLigUag/759WkHpdtkgXd7p+1G7wLOmhe0eqjrVhDf
+G72jk0avtP+pDCLzzqDVojTqnpVMmko+jbpgBdE/7VxQwQLZNOoWlEw+4jqQbJqMwqVPO9/6jXaX
+BI6bXxuDVl8RievkofZOZ/PvI8P/U8L3h8t4Zf7vVQ7y87+yv8/8/02wu2OhkWahOTzWdqGNpD7m
+1pvOjKndvEbD0uMguQ3eXejNfTjvQP+kKRKiYdpvdI6aNk69aO4GQKUCeQpYihNvjkUNDQswvHkA
+4ST0bpFTavEeQr3wHIdsw0L9bImzrPfTu5V20mx1kcdhijiEKbLFJFYZURVq9LoX3FpDiM7o2owO
+vxizEHSKSuhwad1dxHBvzCeEOY8Mj5yKP9M9CKYjMnMeI3MU0JlzHdTOQi7fKcp4s4Raw6XjTif+
+UEmQBaSpADZOBW1DpFup3KL17BRBV9mQPVQTlmymeGJm4i2IT21rHE3uQ3yBywvLH0IJiUaEPU9u
+uOJcwUIc3teB2J9Gf+qFkny7hWf6aRuLlQ5LNJegeCmvJ7CHRQojz5dh8dBwKU56GA+LZY3uMMA8
+KAsdBxnplaUflEU5dT+oZW368zM7djrEcSrMcGmFmzrUyI7/UBaWP0lidSnOi5yRlgwlvRCHdJDU
+GGPioZMxj9J+w8cqmHZNHElBHa409arjaArKl1RXjaJz62k5mW1YXdOwaY8+kgQkWp4t/0FSy6y5
+DnuHlus9WOKEy3IprFKUngYuHFQ/bZcRoz+eAseB7+1Az7vFbh3L28ESD2Xh0BTfITIWZ3h95AKR
+s4Bi3p+0aOpxhv3Zwo4nuLzjZXRPfRKEOB5nE8e9wZ4wDuUBE/J+/eF5ofQwEqT0xhs58yidkSCc
+aMWSokoY+G5gyxJGIWxpoCQe257o/4leZzAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGP8+
+fgHNKx6qAHgAAA==
+APP_EOF
+tar -xzf /tmp/app.tgz -C /tmp
+rm -f /var/www/html/index.html
+cp /tmp/www/* /var/www/html/
+cp /tmp/opt/* /opt/bootcamp/
+chmod +x /opt/bootcamp/migrate-to-rds.sh
+
+# 3. Local database + app user + table  (database on the SAME server = monolith)
+mysql -e "CREATE DATABASE IF NOT EXISTS bootcamp;
+CREATE USER IF NOT EXISTS 'app'@'localhost' IDENTIFIED BY 'AppPass123!';
+GRANT ALL PRIVILEGES ON bootcamp.* TO 'app'@'localhost';
+FLUSH PRIVILEGES;"
+mysql bootcamp < /opt/bootcamp/schema.sql
+mysql bootcamp -e "INSERT INTO messages (name, team, rating, message) VALUES ('Instructor', 'bootcamp', 5, 'Welcome! This message is stored in MariaDB on this same EC2 instance.');"
+
+# 4. Permissions and start
+chown -R apache:apache /var/www/html
+chmod 640 /var/www/html/config.php
+systemctl restart php-fpm httpd
+echo "BOOTCAMP SETUP COMPLETE"

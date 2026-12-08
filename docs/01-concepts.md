@@ -11,12 +11,12 @@ A **static** website sends every visitor the same pre-made files. A **dynamic** 
 | What the server does | Hands out files as they are | Runs code, talks to a database, builds the page |
 | Same page for everyone? | Yes | No: depends on the visitor and the data |
 | Examples | Portfolio, landing page, documentation | Login, shopping cart, comments, guestbook |
-| Where it runs on AWS | Amazon S3 (Day 2) | Amazon EC2 + a database (today) |
+| Where it runs on AWS | Amazon S3 | Amazon EC2 + a database |
 | Servers to manage | None | At least one |
 
 **Analogy:** S3 is a **notice board**, where everyone reads the same poster. EC2 is a **shop counter**, where someone takes your request, checks the stock book (the database) and serves you.
 
-**Think about it:** your Day 2 portfolio on S3 has a contact form. When a visitor presses *Send*, where does the message go? Nowhere. S3 cannot run code, so it cannot process the form or save the message.
+**Think about it:** a portfolio website hosted on S3 has a contact form. When a visitor presses *Send*, where does the message go? Nowhere. S3 cannot run code, so it cannot process the form or save the message.
 
 ## The monolith
 

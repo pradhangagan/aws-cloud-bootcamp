@@ -3,9 +3,9 @@
 ## You need
 
 - A laptop with **Chrome, Edge or Firefox**. Brave works too, but you must turn off Shields for your lab website (see below).
-- Your **sign-in link, username and password** from the instructor.
-- The file [`user-data/day3-userdata.sh`](../user-data/day3-userdata.sh) from this repository (open it, you will copy its text later).
-- Day 1 (launching EC2) and Day 2 (S3 static website) done, or at least seen.
+- In a class: your **sign-in link, username and password** from the instructor. On your own: see [Run this lab in your own account](extra-c-run-in-your-own-account.md).
+- The file [`user-data/bootcamp-userdata.sh`](../user-data/bootcamp-userdata.sh) from this repository (open it, you will copy its text later).
+- Helpful but not required: having launched an EC2 instance and hosted a static website on S3 before.
 
 ## Sign in
 
