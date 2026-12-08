@@ -17,17 +17,14 @@
 
 Some dashboard panels may say "You don't have permission". That is normal for a lab user; ignore it.
 
-## Working alone, in pairs or in teams
+## You do every lab yourself
 
-Your instructor will tell you how you work today. In a team, use these roles:
+Every student does **every lab on their own**: you launch your own EC2 instance, create your own RDS database, and clean up both at the end.
 
-| Role | Does |
-| --- | --- |
-| **Launcher** | Lab 1: launches the EC2 instance |
-| **DB builder** | Lab 2: creates the RDS database and runs the migration tool |
-| **Tester** | Opens the website, posts messages, checks `/health.php`, runs the final proof |
+The whole class shares one account, and the account can only run a limited number of EC2 vCPUs at once (the **service quota**). So:
 
-Everyone signs in with their own user and follows along in the console.
+- Launch **one** instance, **once**. If you need to relaunch, terminate the old one first.
+- If a launch fails with a vCPU-limit error, **tell the instructor**: don't retry.
 
 ## Naming rules
 
@@ -42,7 +39,7 @@ Use **your own student number** as `N` in every name, so resources never clash:
 
 ## Two rules that save the whole class
 
-1. **Launch only once.** The account can only run a limited number of instances at the same time. An extra instance can block another team.
+1. **Launch only once.** The account can only run a limited number of instances at the same time. An extra instance can block another student.
 2. **To relaunch, terminate first.** A terminated instance frees its place immediately.
 
 ## About the browser and `http://`

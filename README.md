@@ -6,7 +6,7 @@ Build your first full website on AWS. You start with a **monolith** (web server,
 
 ## Before you begin: service quotas
 
-AWS limits how much each account can run **at the same time, per Region** (for example, a number of EC2 vCPUs). In a classroom everyone shares one account, so you will usually work **in teams, one instance per team**. Read [Additional info A: Service Quotas](docs/extra-a-service-quotas.md) to understand why, and how to check and raise them.
+AWS limits how much each account can run **at the same time, per Region** (for example, a number of EC2 vCPUs). In a classroom everyone does every lab on their own, but the whole class shares one account's quota: launch **one** instance, **once**, and if a launch fails with a vCPU-limit error, tell the instructor instead of retrying. Read [Additional info A: Service Quotas](docs/extra-a-service-quotas.md) to understand why, and how to check and raise them.
 
 **Doing this lab on your own, in your personal AWS account?** Start with [Additional info C: Run this lab in your own account](docs/extra-c-run-in-your-own-account.md).
 
@@ -25,6 +25,10 @@ A small PHP message board. Every post is processed by code on EC2 and saved in a
 | Before (monolith) | After (EC2 + Amazon RDS) |
 | --- | --- |
 | ![Monolith](images/app-monolith.png) | ![EC2 + RDS](images/app-rds.png) |
+
+## Slides
+
+The session slides as a PDF: [slides/AWS-Cloud-Bootcamp-Slides.pdf](slides/AWS-Cloud-Bootcamp-Slides.pdf)
 
 ## Tutorials (follow in order)
 

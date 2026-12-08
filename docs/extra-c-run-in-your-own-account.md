@@ -22,7 +22,7 @@ Billing and Cost Management → **Budgets** → **Create budget** → **Use a te
 | Classroom | Your own account |
 | --- | --- |
 | Instructor gives you a sign-in link and user | Use your own IAM admin user |
-| Work in teams, one instance per team | Work alone: you are Launcher, DB builder and Tester |
+| Everyone shares one account's vCPU quota | You have your own account's quota |
 | Instance type must be `t2.micro` | `t3.micro` is fine too. Pick one marked **Free tier eligible** |
 | RDS class `db.t3.micro` | `db.t3.micro` or `db.t4g.micro`, whichever the **Free tier** template offers |
 | Name `web-N` / `db-N` | Any name, e.g. `web-1` / `db-1` |

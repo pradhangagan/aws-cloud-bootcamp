@@ -2,7 +2,7 @@
 
 You launch **one** EC2 instance. Its **user data** script installs Apache, PHP, MariaDB and the Cloud Bootcamp Wall app by itself in about 3 minutes.
 
-> In a team, only the **Launcher** does steps A and B. Everyone else watches, then does step C.
+> You do every step yourself. Launch **one** instance, **once**.
 
 ## A. Copy the user data
 
@@ -44,7 +44,7 @@ If you downloaded the file, open it in **Notepad** (Windows) or **TextEdit** (Ma
 
 ## D. Use it
 
-1. Post two or three messages with your name and student/team number.
+1. Post two or three messages with your name and student number.
 2. Share your IP with the class and post on other walls. Compare instance IDs and Availability Zones.
 3. Open `http://<public-ip>/health.php`. It returns JSON. A **load balancer** calls a URL like this to check that a server is healthy.
 

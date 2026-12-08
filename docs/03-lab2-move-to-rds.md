@@ -2,7 +2,7 @@
 
 You create a small **RDS for MySQL** database, connect it to your EC2 instance, and run a tool that copies your messages to RDS and points the app at it.
 
-> In a team, the **DB builder** does this lab. Start step A first: the database takes 5–10 minutes to be ready.
+> Start step A first: the database takes 5–10 minutes to be ready.
 
 ## A. Create the database
 

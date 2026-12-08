@@ -17,7 +17,7 @@ Three things to remember:
 | Quota | Service | Counts | AWS default* | Used by this lab |
 | --- | --- | --- | --- | --- |
 | Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances | EC2 | **vCPUs** of all running instances added together | 5 vCPUs | 1 per `t2.micro`, 2 per `t3.micro` |
-| DB instances | RDS | Number of databases | 40 (20 in ap-south-1, Mumbai) | 1 per team |
+| DB instances | RDS | Number of databases | 40 (20 in ap-south-1, Mumbai) | 1 per learner |
 | VPCs per Region | VPC | Number of VPCs | 5 | 0 (the lab uses the default VPC) |
 | Elastic IP addresses | EC2 | Number of Elastic IPs | 5 | 0 |
 
@@ -55,14 +55,14 @@ aws service-quotas list-service-quotas --service-code rds --region us-east-1 \
 
 1. **Count what you need:** instances × vCPUs per instance, plus 1–2 spare and 1 for the instructor's demo.
 2. **Compare with the applied quota.**
-3. **Choose the group size that fits:**
+3. **Plan how many can run at once.** Each learner does every lab on their own, so each needs one instance for the length of the lab:
 
 | Applied EC2 quota (vCPUs) | 40 learners on `t2.micro` |
 | --- | --- |
-| 5–8 | Teams of 6–8, plus an instructor demo |
-| 16 | 13 teams of 3 (12 × 3 + 1 × 4), 1 demo, 2 spare |
-| 24 | 20 pairs, 1 demo, 3 spare |
-| 48 or more | One instance each |
+| 5–8 | Run in waves of 4–6; others follow on screen, then take their turn |
+| 16 | About 15 at once, 1 for the instructor demo: run in waves (finish, clean up, next group) |
+| 24 | About 22 at once: two waves |
+| 41 or more | Everyone at once, plus a demo |
 
 ## Ask for more
 
@@ -95,7 +95,7 @@ Nothing is broken. Someone terminates an instance, or the quota is raised.
 
 - "AWS limits how much you can run at once, per Region. That protects you from a surprise bill."
 - "The limit counts **vCPUs**, so the instance size matters: a `t2.micro` is 1, a `t3.micro` is 2."
-- "Our shared account allows N vCPUs, so we work in teams: one instance per team."
+- "Our shared account allows N vCPUs at once, so launch one instance, once, and tell the instructor if a launch fails."
 - "Stopped or terminated instances don't count. Clean up and the capacity comes back."
 - "In a real job you plan quotas before a launch, like booking a venue before an event."
 
