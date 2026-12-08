@@ -1,0 +1,113 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LabServicesInNVirginiaOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:*",
+        "s3:*",
+        "rds:*",
+        "ec2-instance-connect:SendSSHPublicKey",
+        "ec2-instance-connect:OpenTunnel",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*",
+        "logs:Describe*",
+        "logs:Get*",
+        "pi:DescribeDimensionKeys",
+        "pi:GetResourceMetrics"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "GlobalReadsTheConsoleNeeds",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketLocation",
+        "iam:ListRoles",
+        "iam:ListInstanceProfiles",
+        "iam:GetRole",
+        "iam:CreateServiceLinkedRole",
+        "kms:ListAliases",
+        "kms:DescribeKey",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ChangeOwnPasswordOnFirstLogin",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ChangePassword",
+        "iam:GetAccountPasswordPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OnlySmallEc2",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": {
+        "StringNotEquals": {
+          "ec2:InstanceType": [
+            "t2.micro",
+            "t3.micro"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "OnlySmallRds",
+      "Effect": "Deny",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:ModifyDBInstance"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "rds:DatabaseClass": [
+            "db.t3.micro",
+            "db.t4g.micro"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "NoMultiAzRds",
+      "Effect": "Deny",
+      "Action": "rds:CreateDBInstance",
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "rds:MultiAz": "true"
+        }
+      }
+    },
+    {
+      "Sid": "BlockCostlyOrRiskyActions",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:PurchaseReservedInstancesOffering",
+        "ec2:PurchaseHostReservation",
+        "ec2:AllocateHosts",
+        "ec2:RequestSpotFleet",
+        "ec2:CreateFleet",
+        "ec2:CreateNatGateway",
+        "ec2:AllocateAddress",
+        "rds:PurchaseReservedDBInstancesOffering",
+        "rds:CreateDBCluster",
+        "s3:PutAccountPublicAccessBlock"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

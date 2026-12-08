@@ -45,6 +45,7 @@ A small PHP message board. Every post is processed by code on EC2 and saved in a
 | A | [Service Quotas: limits, how to check and raise them, planning a class](docs/extra-a-service-quotas.md) | Instructors, and anyone whose launch fails with a vCPU error |
 | B | [How the user data works, and why part of it looks scrambled](docs/extra-b-how-the-user-data-works.md) | The curious, and anyone changing the app |
 | C | [Run this lab in your own AWS account](docs/extra-c-run-in-your-own-account.md) | Self-learners: setup, cost, cleanup |
+| D | [The lab IAM policy, explained](docs/extra-d-iam-policy-explained.md) | Instructors setting up a class; anyone learning least privilege |
 
 ## Repository layout
 
@@ -53,6 +54,7 @@ user-data/bootcamp-userdata.sh   ← paste this into EC2 "User data" (installs e
 app/website/                 ← the PHP website (index.php, lib.php, config.php, health.php)
 app/tools/                   ← the move-to-RDS tool (migrate-to-rds.sh, migrate.php, schema.sql)
 docs/                        ← the tutorials
+instructor/                  ← for instructors: IAM policy, user setup script, 16-pair load test
 images/                      ← diagram and screenshots
 ```
 
